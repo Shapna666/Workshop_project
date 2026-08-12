@@ -3,7 +3,8 @@ import mongoose from "mongoose";
 const connectDB = async () => {
   try {
     if (!process.env.MONGO_URI) {
-      throw new Error("MONGO_URI is not defined in environment variables");
+      console.warn("MONGO_URI is not defined - running without database");
+      return;
     }
     await mongoose.connect(process.env.MONGO_URI, {
       useNewUrlParser: true,
@@ -11,8 +12,8 @@ const connectDB = async () => {
     });
     console.log("MongoDB Atlas connected");
   } catch (error) {
-    console.error("MongoDB connection failed:", error.message);
-    process.exit(1);
+    console.warn("MongoDB connection failed:", error.message);
+    console.warn("App will continue running without database");
   }
 };
 
